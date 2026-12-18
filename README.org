@@ -1,0 +1,8 @@
+#+title: beamerthemenus --- An NUS theme for Beamaer
+
+This repository contains the NUS Beamer theme.
+
+The main file of the repository is the =dtx= file, which will then be used to build
+the corresponding =sty= and all other auxiliary files necessary for the theme to
+work, as well as the corresponding =pdf= documentation and README.
+
