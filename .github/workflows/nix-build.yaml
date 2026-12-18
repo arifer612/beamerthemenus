@@ -1,0 +1,65 @@
+---
+name: Nix Build
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PKG_NAME: beamerthemenus
+
+jobs:
+  build:
+    name: Build (${{ matrix.system }})
+    runs-on: ${{ matrix.runner }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - system: x86_64-linux
+            runner: ubuntu-26.04
+
+          - system: aarch64-linux
+            runner: ubuntu-26.04-arm
+
+          - system: aarch64-darwin
+            runner: macos-26
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: DeterminateSystems/determinate-nix-action@v3.25.0
+
+      - name: Verify Architecture
+        env:
+          SYSTEM: ${{ matrix.system }}
+        run: |
+          actual=$(nix eval --raw --impure --expr builtins.currentSystem)
+          test "$actual" = "$SYSTEM"
+
+      - name: Build Package
+        run: nix build -L --no-update-lock-file '.#packages.${{ matrix.system }}.default^*'
+
+      - name: Verify Package
+        run: |
+          test -s "result-tex/tex/latex/$PKG_NAME/$PKG_NAME.sty"
+          test -s "result-texsource/source/latex/$PKG_NAME/$PKG_NAME.dtx"
+          test -s "result-texdoc/doc/latex/$PKG_NAME/$PKG_NAME.pdf"
+
+      - name: Verify TeX Live Integration
+        run: |
+          nix build -L --no-update-lock-file '.#packages.${{ matrix.system }}.texlive' --out-link result-texlive
+
+          result=$(result-texlive/bin/kpsewhich "$PKG_NAME.sty")
+          test -n $result
+
+          echo "TeX Live has properly integrated $PKG_NAME"
