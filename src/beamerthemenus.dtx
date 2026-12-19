@@ -1,0 +1,697 @@
+% \iffalse meta-comment
+% vim: textwidth=75
+%<*internal>
+\iffalse
+%</internal>
+%<*readme>
+|
+-------------------:| ----------------------------------------------------------
+beamerthemenus:| NUS theme for Beamer
+             Author:| Arif Er
+             E-mail:| er.arif@nus.edu.sg
+            License:| Released under the LaTeX Project Public License v1.3c or later
+                See:| http://www.latex-project.org/lppl.txt
+
+Short description:
+A Beamer theme with the NUS colour theme and logos.
+%</readme>
+%<*internal>
+\fi
+\def\nameofplainTeX{plain}
+\ifx\fmtname\nameofplainTeX\else
+  \expandafter\begingroup
+\fi
+%</internal>
+%<*install>
+\input docstrip.tex
+\keepsilent
+\askforoverwritefalse
+\preamble
+-------------------:| ----------------------------------------------------------
+beamerthemenus:| NUS theme for Beamer
+             Author:| Arif Er
+             E-mail:| er.arif@nus.edu.sg
+            License:| Released under the LaTeX Project Public License v1.3c or later
+                See:| http://www.latex-project.org/lppl.txt
+
+\endpreamble
+\postamble
+
+Copyright (C) 2026 by Arif Er <er.arif@nus.edu.sg>
+
+This work is derived from the Beamer Madrid theme, part of
+the Beamer package by Till Tantau, Joseph Wright, and Vedran
+Miletic, released under the LPPL.
+
+This work may be distributed and/or modified under the
+conditions of the LaTeX Project Public License (LPPL), either
+version 1.3c of this license or (at your option) any later
+version.  The latest version of this license is in the file:
+
+http://www.latex-project.org/lppl.txt
+
+This work is "maintained" (as per LPPL maintenance status) by
+Arif Er.
+
+This work consists of the file beamercolorthemenus.dtx and a Makefile.
+Running "make" generates the derived files README, beamerthemenus.pdf and beamerthemenus.sty.
+Running "make inst" installs the files in the user's TeX tree.
+Running "make install" installs the files in the local TeX tree.
+
+\endpostamble
+
+\usedir{tex/latex/beamerthemenus}
+\generate{
+  \file{\jobname.sty}{\from{\jobname.dtx}{package}}
+}
+%</install>
+%<install>\endbatchfile
+%<*internal>
+\usedir{source/latex/beamerthemenus}
+\generate{
+  \file{\jobname.ins}{\from{\jobname.dtx}{install}}
+}
+\nopreamble\nopostamble
+\usedir{doc/latex/beamerthemenus}
+\generate{
+  \file{README.txt}{\from{\jobname.dtx}{readme}}
+}
+\ifx\fmtname\nameofplainTeX
+  \expandafter\endbatchfile
+\else
+  \expandafter\endgroup
+\fi
+%</internal>
+% \fi
+%
+% \iffalse
+%<*driver>
+\ProvidesFile{\jobname.dtx}
+%</driver>
+%<package>\NeedsTeXFormat{LaTeX2e}[2021/11/02]
+%<package>\ProvidesPackage{beamerthemenus}
+%<*package>
+    [2026/12/20 v1.0.0 beamerthemenus: First version release]
+%</package>
+%
+%<*driver>
+\documentclass{ltxdoc}
+\usepackage[a4paper,margin=25mm,left=50mm,nohead]{geometry}
+\usepackage[numbered]{hypdoc}
+\usepackage{fancyvrb}
+\usepackage{mdframed}
+\EnableCrossrefs
+\CodelineIndex
+\RecordChanges
+\begin{document}
+  \DocInput{\jobname.dtx}
+  \PrintChanges
+\end{document}
+%</driver>
+% \fi
+%
+% \GetFileInfo{\jobname.dtx}
+% \DoNotIndex{\newcommand,\newenvironment}
+%
+%\title{\textsf{beamerthemenus} --- An NUS Theme for Beamer\thanks{This file describes version \fileversion, last revised \filedate.}
+%}
+%\author{Arif Er\thanks{E-mail: er.arif@nus.edu.sg}}
+%\date{Released \filedate}
+%
+%\maketitle
+%
+% \changes{v1.0.0}{2026/12/20}{First version release}
+%
+% \begin{abstract}
+% A NUS theme for Beamer, with the NUS colour reference and logos.
+% \end{abstract}
+%
+% \section{Introduction}
+%
+% A Beamer theme with the NUS color theme (via the \href{https://github.com/arifer612/beamercolorthemenus}{beamercolorthemenus color theme}) and NUS logos.
+% This theme is based on the \href{https://tug.ctan.org/macros/latex/contrib/beamer/base/themes/theme/beamerthemeMadrid.sty}{Madrid theme} authored by Manuel Carro, which is made available in the Beamer package by Till Tantau, Joseph Wright, and Vedran Miletic, and released under the \href{http://www.latex-project.org/lppl.txt}{LPPL v1.3c}.
+%
+% \section{Usage}
+%
+% To add this to your Beamer presentation, simply add the following in the preamble:
+% \begin{mdframed}[
+%   frametitle={Example: NUS Theme},
+%   frametitlealignment=\centering,
+%   innertopmargin=0pt,
+%   innerbottommargin=0pt
+% ]
+% \begin{verbatim}
+% \usetheme{nus}
+% \end{verbatim}
+% \end{mdframed}
+%
+% However, if you are using \verb|biblatex| or \verb|hyperref| with custom package options, do so \emph{before} loading this theme, e.g.,
+% \begin{mdframed}[
+%   frametitle={Example: NUS Theme with biblatex and hyperref},
+%   frametitlealignment=\centering,
+%   innertopmargin=0pt,
+%   innerbottommargin=0pt
+% ]
+% \begin{verbatim}
+% \usepackage[backend=biber]{biblatex}
+% \usepackage[colorlinks]{hyperref}
+% \usetheme{nus}
+% \end{verbatim}
+% \end{mdframed}
+%
+% \StopEventually{}
+%
+% \section{Internal Commands}
+
+% \iffalse
+%<*package>
+% \fi
+%
+% To facilitate the NUS theme, we need to define some new commands.
+%
+% \subsection{Counters and Lists}
+%
+% \subsubsection{Collaborators}
+%
+% To store information of collaborators, we define a \verb|collaborators| counter and \verb|collaboratorslist| list.
+%    \begin{macrocode}
+\newcounter{collaborators}
+\def\collaboratorslist{}
+%    \end{macrocode}
+% This will be used later on via the \verb|\collaborator| command.
+%
+% \subsubsection{Papers}
+%
+% To ensure that we can keep track of the number of papers to feature in the title page, we define a \verb|papers| counter.
+%    \begin{macrocode}
+\newcounter{papers}
+\def\paperslist{}
+%    \end{macrocode}
+% This will be used later on via the \verb|\paper| command.
+%
+% \subsubsection{Hyperlinks}
+%
+% To ensure that hyperlinking works in a beamer document, we define a \verb|phantomtarget| counter.
+%    \begin{macrocode}
+\newcounter{phantomtarget}
+%    \end{macrocode}
+% \iffalse
+%<*package>
+%    \begin{macrocode}
+  \renewcommand*{\thephantomtarget}{%
+    phantom.\the\value{phantomtarget}%
+  }z
+%    \end{macrocode}
+%</package>
+% \fi
+% This will be used later on via the \verb|\phantomtarget| command.
+%
+% To ensure that enumerations work across successive frames, we define a \verb|saveenumi| counter.
+%    \begin{macrocode}
+\newcounter{saveenumi}
+%    \end{macrocode}
+% This will be used later on via the \verb|\seti| and \verb|\conti| commands.
+%
+% \section{User Commands}
+%
+% \subsection{Authors}
+%
+% \subsubsection{Surnames}
+%
+% Sometimes, the surname (i.e., last name) of Asian names are hard to identify for the larger international audience.
+% For this reason, the following command stylizes the last name by underlining it.
+%    \begin{macrocode}
+\NewDocumentCommand{\surname}{m}{%
+  \underline{#1}%
+}
+%    \end{macrocode}
+% \iffalse
+%<*package>
+%    \begin{macrocode}
+  \pdfstringdefDisableCommands{%
+    \def\surname#1{#1}%
+  }
+%    \end{macrocode}
+%</package>
+% \fi
+%
+% \subsubsection{Collaborators}
+%
+% To list all the collaborators, use the \verb|\collaborator| command.
+%    \begin{macrocode}
+\NewDocumentCommand{\collaborator}{m}{%
+  \stepcounter{collaborators}%
+  \ifx\collaboratorslist\empty
+    \def\collaboratorslist{#1}%
+  \else
+    \edef\collaboratorslist{\collaboratorslist~and~#1}%
+  \fi
+}
+%    \end{macrocode}
+% Note that the order of collaborators is important, as subsequent collaborators are appended without any sorting.
+%
+% \subsubsection{An Example}
+%
+% So, for example, if I (Arif Er) am the speaker and I am speaking on a paper that was done in collaboration with ``Charlie Brown'' and ``Vlad Dracula'', the names would be added as follows.
+% \begin{mdframed}[
+%   frametitle={Example: Speaker \& Collaborators},
+%   frametitlealignment=\centering,
+%   innertopmargin=0pt,
+%   innerbottommargin=0pt
+% ]
+% \begin{verbatim}
+% \author[A.~Er]{Arif~\surname{Er}}
+% \collaborator{Charlie~\surname{Brown}}
+% \collaborator{Fred~\surname{Flintstone}}
+% \end{verbatim}
+% \end{mdframed}
+%
+% \subsection{Papers}
+%
+% To add the papers that would be mentioned in the title page, use the \verb|paper| command.
+%    \begin{macrocode}
+\NewDocumentCommand{\paper}{m}{%
+  \stepcounter{papers}%
+  \ifx\paperslist\empty
+    \def\paperslist{#1}%
+  \else
+    \edef\paperslist{\paperslist~\&~#1}%
+  \fi
+}
+%    \end{macrocode}
+% This will be used later in the \verb|\titlepage| command.
+%
+% \subsection{Hyperlinking in Beamer}
+%
+% Hyperlinking is done via the \verb|hyperref| and \verb|nameref| packages.
+%    \begin{macrocode}
+\RequirePackage{hyperref}
+\RequirePackage{nameref}
+%    \end{macrocode}
+% However, it is known that \verb|hyperref| is generally not fully compatible with Beamer.
+% To go about this issue, we define a \verb|\phantomtarget| command that attaches an anchor marker for the \verb|\hyperref| commands to point their hyperlinks to.
+%    \begin{macrocode}
+\newcommand*{\phantomtarget}{%
+  \stepcounter{phantomtarget}%
+  \hypertarget{\thephantomtarget}{}%
+  \edef\@currentHref{\thephantomtarget}%
+}
+%    \end{macrocode}
+%
+% \subsubsection{General Referencing}
+%
+% Convenient commands such as \verb|autoref| also does not work in Beamer, and so we define a \verb|beamerref| command
+%    \begin{macrocode}
+\NewDocumentCommand{\beamerref}{m O{} O{} O{}}{%
+  \hyperref[#1]{%
+    #2%
+    #3%
+    \ref*{#1}%
+    #4%
+  }%
+}
+%    \end{macrocode}
+% This takes in the label as the only mandatory argument, and 3 other optional arguments.
+% The first optional argument is the text before the reference number, e.g., ``Equation'' etc.
+% If there ought to be a whitespace between the text and the reference number, add a whitespace in this argument.
+% The second and third arguments are the opening and closing brackets around the reference number, respectively.
+%
+% Now, hyperlinks will work simply by adding a \verb|\phantomtarget| anchor right under the labels.
+% For example,
+% \begin{mdframed}[
+%   frametitle={Example: General Hyperlinking},
+%   frametitlealignment=\centering,
+%   innertopmargin=0pt,
+%   innerbottommargin=0pt
+% ]
+% \begin{verbatim}
+% \section{Section A}
+%   \label{sec:A}
+%   \phantomtarget
+%
+%   \begin{frame}
+%     To reference this section, we can do \beamerref{sec:A}[Section ].
+%     Now, to remove the whitespace, we can do \beamerref{sec:A}[Section].
+%     Lastly, to wrap the reference number with round parentheses, we can
+%     do \beamerref{sec:A}[Section ][(][)].
+%   \end{frame}
+% \end{verbatim}
+% \end{mdframed}
+%
+% \subsubsection{Referencing Enums}
+%
+% We can also hyperlink to enumeratives across successive frames.
+% However, before that, we have to ``store'' the enumerations via \verb|\seti| and recall it via \verb|\conti|
+%    \begin{macrocode}
+\newcommand{\seti}{%
+  \setcounter{saveenumi}{\value{enumi}}%
+}
+\newcommand{\conti}{%
+  \setcounter{enumi}{\value{saveenumi}}%
+}
+\resetcounteronoverlays{saveenumi}
+%    \end{macrocode}
+% And to hyperlink to an enumerative item, we can use the \verb|\refenum| command.
+%    \begin{macrocode}
+\newcommand{\refenum}[1]{%
+  \hyperref[#1]{\#\ref*{#1}}%
+}
+%    \end{macrocode}
+%
+% As an example,
+% \begin{mdframed}[
+%   frametitle={Example: Hyperlinking Enumeratives},
+%   frametitlealignment=\centering,
+%   innertopmargin=0pt,
+%   innerbottommargin=0pt
+% ]
+% \begin{verbatim}
+% \begin{frame}
+%   \begin{enumerate}
+%     \item This is item 1.
+%     \label{item:1}
+%     \phantomtarget%
+%
+%     \item This is another item.
+%     \label{item:2}
+%     \phantomtarget%
+%
+%     \item To keep the number count in the next frame, pause the
+%     enumeration with \verb|\seti|.
+%
+%     \seti
+%   \end{enumerate}
+% \end{frame}
+%
+% \begin{frame}
+%   \begin{enumerate}
+%     \conti
+%
+%     \item To continue with the number count from the previous frame,
+%     resume the enumeration with \verb|\conti|.
+%
+%     \item I can hyperlink to \refenum{item:2} or to \refenum{item:1}
+%     from a ``continued'' frame.
+%
+%     \item To end the enumeration, do not add a \verb|\seti|.
+%
+%   \end{enumerate}
+% \end{frame}
+% \end{verbatim}
+% \end{mdframed}
+%
+% \subsection{Citing arXiv Preprints}
+%
+% To cite an arXiv preprint inline, use the \verb|\arxivcite| command.
+%    \begin{macrocode}
+\RequirePackage{biblatex}
+
+\DeclareCiteCommand{\arxivcite}%
+  {}%
+  {\printtext[bibhyperref]{arXiv:\thefield{eprint}}}%
+  {}%
+  {}
+%    \end{macrocode}
+% This takes in single citation argument and outputs its eprint number (if available).
+%
+% \subsection{Setting the Logo}
+%
+% To set the logo in the title page, use the \verb|\nuslogo| command.
+%    \begin{macrocode}
+\NewDocumentCommand{\nuslogo}{O{blue}}{%
+  \ifboolexpr{
+    test {\ifstrequal{#1}{black}} or
+    test {\ifstrequal{#1}{blue}} or
+    test {\ifstrequal{#1}{color}}
+  }{%
+    \titlegraphic{%
+      \includegraphics[width=2cm]{assets/logos/#1-vertical.jpg}%
+    }%
+  }{%
+    \PackageWarning{beamerthemenus}{%
+      Invalid logo color '#1'. Expected 'black', 'blue', or 'color'%
+    }%
+    \titlegraphic{\fbox{?}}%
+  }%
+}
+%    \end{macrocode}
+% There are 3 options: \verb|blue|, \verb|black|, or \verb|color|.
+% By default, it uses the blue logo.
+%
+% \begin{mdframed}[
+%   frametitle={Example: Logos},
+%   frametitlealignment=\centering,
+%   innertopmargin=0pt,
+%   innerbottommargin=0pt
+% ]
+% \begin{verbatim}
+% \nuslogo        % blue logo
+% \nuslogo[blue]  % blue logo
+% \nuslogo[black] % black logo
+% \nuslogo[color] % colored logo
+% \end{verbatim}
+% \end{mdframed}
+%
+% \section{Stylizing the Theme}
+%
+% Here, we shall stylize the theme.
+%
+% \iffalse
+%<*package>
+%    \begin{macrocode}
+\mode<presentation>
+%    \end{macrocode}
+%</package>
+% \fi
+% \subsection{Base Theme}
+%
+% The base is the \href{https://tug.ctan.org/macros/latex/contrib/beamer/base/themes/theme/beamerthemeMadrid.sty}{Madrid theme}; the default font theme is the professional theme; and the default color theme is the \href{https://github.com/arifer612/beamercolorthemenus}{beamercolorthemenus color theme}.
+%    \begin{macrocode}
+\usetheme{Madrid}
+\usefonttheme{professionalfonts}
+\usecolortheme{nus}
+%    \end{macrocode}
+%
+% \subsection{Beamer Settings}
+%
+% \subsubsection{Bibliography}
+%
+% Use text only for the bibliography.
+%    \begin{macrocode}
+\setbeamertemplate{bibliography item}[text]
+%    \end{macrocode}
+%
+% \subsubsection{Bullets}
+%
+% Customize the enumerative numerals, item bullets, and TOC bullets.
+%    \begin{macrocode}
+\setbeamertemplate{enumerate item}{\arabic{enumi}.}
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamertemplate{itemize subitem}{\textemdash}
+\setbeamertemplate{itemize subsubitem}{\ensuremath{\circ}}
+\setbeamertemplate{section in toc}[ball unnumbered]
+%    \end{macrocode}
+%
+% \subsubsection{Frame}
+%
+% Turn off the navigation symbols
+%    \begin{macrocode}
+\setbeamertemplate{navigation symbols}{}
+%    \end{macrocode}
+%
+% Do not enumerate broken frames.
+%    \begin{macrocode}
+\setbeamertemplate{frametitle continuation}{}
+%    \end{macrocode}
+%
+% \subsubsection{Graphics}
+%
+% Number the captions.
+%    \begin{macrocode}
+\setbeamertemplate{caption}[numbered]
+%    \end{macrocode}
+%
+% Declare the template for the title page logo.
+%    \begin{macrocode}
+\RequirePackage{tikz}
+\setbeamertemplate{titlegraphic}{%
+  \ifx\inserttitlegraphic\@empty%
+  \else%
+    \begin{tikzpicture}[remember picture, overlay]
+      \node[anchor=north west, inner sep=2pt] at (current page.north west) {%
+        \inserttitlegraphic%
+      };
+    \end{tikzpicture}%
+  \fi%
+}
+%    \end{macrocode}
+%
+% \subsubsection{Authors}
+%
+% If there are collaborators declared, they will be listed along with the author.
+%    \begin{macrocode}
+\setbeamerfont{collaborators}{size=\small}
+\setbeamercolor{collaborators}{fg=black}
+
+\setbeamertemplate{author}{%
+  \begin{beamercolorbox}[sep=8pt,center]{author}
+    \usebeamerfont{author}\insertauthor%
+    \ifx\collaboratorslist\empty
+    \else
+      \par%
+      \usebeamerfont{collaborators}%
+      (Joint work with \collaboratorslist)
+    \fi
+  \end{beamercolorbox}%
+}
+%    \end{macrocode}
+%
+% \subsubsection{Papers}
+%
+% If there are papers to be featured on the title page, they will placed in the title box.
+%    \begin{macrocode}
+\setbeamerfont{papers}{size=\small}
+\setbeamercolor{papers}{parent=subtitle}
+
+\defbeamertemplate{title}{NUS}{%
+  \begin{beamerboxesrounded}[
+    upper=title,%
+    lower=title,%
+    shadow=true%
+    ]{}
+    \centering%
+    \usebeamerfont{title}%
+    \inserttitle\par%
+
+    \ifx\insertsubtitle\@empty%
+    \else%
+      \vskip0.25em%
+      {%
+        \usebeamerfont{subtitle}%
+        \usebeamercolor[fg]{subtitle}%
+        \insertsubtitle\par%
+      }%
+    \fi%
+
+    \ifx\paperslist\@empty%
+    \else%
+      \vskip0.25em%
+      {%
+        \usebeamerfont{papers}%
+        \usebeamercolor[fg]{papers}
+        (Based on \paperslist)\par%
+      }%
+    \fi%
+  \end{beamerboxesrounded}%
+}
+
+\setbeamertemplate{title}[NUS]
+%    \end{macrocode}
+%
+% \subsubsection{The Title Page}
+%
+% The title page is stylized as follows.
+%    \begin{macrocode}
+\setbeamertemplate{title page}{
+  \vbox{}
+  \usebeamertemplate{titlegraphic}
+  \vskip 12pt
+  \vfill
+  \begingroup
+    \centering
+    \vskip 2em
+    \usebeamertemplate{title}
+    \vskip 1em
+    \usebeamertemplate{author}
+    \usebeamertemplate{institute}
+    \vskip 1em
+    \usebeamertemplate{date}
+  \endgroup
+  \vfill
+}
+%    \end{macrocode}
+% There may be the logo at the top left (furnished and aligned by the titlegraphic template).
+% The center block will contain the title, speaker (furnished by the author template and will include collaborators is declared), institute, and finally the date.
+%
+% \subsubsection{The Footer Line}
+%
+% Override the effect of \verb|\insertshorttitle| hyperlinking back to the title page and not using the default color.
+%    \begin{macrocode}
+\renewcommand\insertshorttitle[1][]{%
+  \beamer@setupshort{#1}%
+  \let\thanks=\@gobble%
+  \beamer@insertshort{\beamer@shorttitle}
+}
+%    \end{macrocode}
+%
+% Customize the footer line.
+%    \begin{macrocode}
+\newcommand{\curframenumber}{\insertframenumber}
+\newcommand{\totframenumber}{\inserttotalframenumber}
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[%
+      wd=.23\paperwidth,
+      ht=2.25ex,
+      dp=1ex,
+      center]{author in head/foot}
+      \usebeamerfont{author in head/foot}{%
+        \insertshortauthor \ (\insertshortinstitute)
+      }%
+    \end{beamercolorbox}%
+    %
+    \begin{beamercolorbox}[%
+      wd=.5285\paperwidth,
+      ht=2.25ex,
+      dp=1ex,
+      center]{title in head/foot}
+      \usebeamerfont{title in head/foot}{%
+        \insertshorttitle
+      }%
+    \end{beamercolorbox}%
+    %
+    \hfill%
+    \begin{beamercolorbox}[%
+      wd=.23\paperwidth,
+      ht=2.25ex,
+      dp=1ex,
+      right]{date in head/foot}%
+      \usebeamerfont{date in head/foot}%
+      \insertshortdate{}\hspace*{2em}%
+      \curframenumber{} / \totframenumber{}\hspace*{2ex}%
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+%    \end{macrocode}
+%
+% \subsubsection{Note Pages}
+%
+% Increase the line spacing in the note pages.
+%    \begin{macrocode}
+  \addtobeamertemplate{note page}{%
+    \let\originalnewline\\
+    \renewcommand{\\}{\originalnewline[0.5em]}%
+  }
+  {}
+%    \end{macrocode}
+%
+% \section{End of Theme}
+%
+% This is the end of the theme.
+%
+% \iffalse
+%<*package>
+%    \begin{macrocode}
+\mode<all>
+%    \end{macrocode}
+%</package>
+% \fi
+%
+% \iffalse
+%</package>
+% \fi
+%
+% \Finale
+\endinput
