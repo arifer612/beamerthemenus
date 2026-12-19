@@ -55,7 +55,7 @@
 
             buildPhase = ''
               runHook preBuild
-              make all
+              make V=1 all
               runHook postBuild
             '';
 

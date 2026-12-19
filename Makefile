@@ -11,6 +11,15 @@ VERS  = $(shell cd $(BUILD) && ltxfileinfo -v $(NAME).sty | sed -e 's/^v//')
 LOCAL = $(shell kpsewhich --var-value TEXMFLOCAL)
 UTREE = $(shell kpsewhich --var-value TEXMFHOME)
 
+V ?= 0
+ifeq ($(V),1)
+    LATEX_MODE := nonstopmode
+    LATEX_OUTPUT :=
+else
+    LATEX_MODE := batchmode
+    LATEX_OUTPUT := > /dev/null
+endif
+
 .PHONY: all clean distclean buildclean inst install version zipper zip
 
 all: $(BUILD)/$(NAME).pdf
@@ -19,7 +28,7 @@ $(BUILD):
 	mkdir -p $(BUILD)
 
 $(BUILD)/$(NAME).pdf: $(SRC)/$(NAME).dtx | $(BUILD)
-	pdflatex -shell-escape -recorder -interaction=batchmode -output-directory=$(BUILD) $< > /dev/null
+	pdflatex -shell-escape -recorder -interaction=$(LATEX_MODE) -output-directory=$(BUILD) $< $(LATEX_OUTPUT)
 	if [ -f $(BUILD)/$(NAME).glo ]; then makeindex -q -s gglo.ist -o $(BUILD)/$(NAME).gls $(BUILD)/$(NAME).glo; fi
 	if [ -f $(BUILD)/$(NAME).idx ]; then makeindex -q -s gind.ist -o $(BUILD)/$(NAME).ind $(BUILD)/$(NAME).idx; fi
 	pdflatex -recorder -interaction=nonstopmode -output-directory=$(BUILD) $< > /dev/null
