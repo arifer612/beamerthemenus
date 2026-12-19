@@ -3,6 +3,7 @@ SHELL = bash
 
 SRC   = src
 BUILD = build
+ASSETS= $(SRC)/assets
 
 export TEXINPUTS := $(SRC):$(TEXINPUTS)
 
@@ -38,20 +39,25 @@ inst: all
 	cp $(SRC)/$(NAME).dtx $(UTREE)/source/latex/$(NAME)
 	cp $(BUILD)/$(NAME).sty $(UTREE)/tex/latex/$(NAME)
 	cp $(BUILD)/$(NAME).pdf $(UTREE)/doc/latex/$(NAME)
+	cp -r $(ASSETS) $(UTREE)/source/latex/$(NAME)/
 
 install: all
 	sudo mkdir -p $(LOCAL)/{tex,source,doc}/latex/$(NAME)
 	sudo cp $(SRC)/$(NAME).dtx $(LOCAL)/source/latex/$(NAME)
 	sudo cp $(BUILD)/$(NAME).sty $(LOCAL)/tex/latex/$(NAME)
 	sudo cp $(BUILD)/$(NAME).pdf $(LOCAL)/doc/latex/$(NAME)
+	sudo cp -r $(ASSETS) $(LOCAL)/source/latex/$(NAME)/
 
 version: all
 	@echo v$(VERS)
 
 zipper: all clean
-	zip -jq $(BUILD)/$(NAME)-$(VERS).zip \
-		$(SRC)/$(NAME).dtx \
-		$(BUILD)/$(NAME).{pdf,sty} \
-		$(BUILD)/README.txt
+	mkdir -p $(BUILD)/package/$(NAME)/assets
+	cp $(SRC)/$(NAME).dtx $(BUILD)/package/$(NAME)/
+	cp $(BUILD)/$(NAME).{pdf,sty} $(BUILD)/package/$(NAME)/
+	cp $(BUILD)/README.txt $(BUILD)/package/$(NAME)/
+	cp -r $(ASSETS)/. $(BUILD)/package/$(NAME)/assets/
+	cd $(BUILD)/package && zip -qr ../$(NAME)-$(VERS).zip $(NAME)
+	rm -rf $(BUILD)/package
 
 zip: zipper
