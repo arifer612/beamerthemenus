@@ -42,10 +42,12 @@
 
             nativeBuildInputs = [
               tex
-              pkgs.gnumake
-              pkgs.bash
-              pkgs.zip
-            ];
+            ] ++ (with pkgs; [
+              gnumake
+              bash
+              zip
+              findutils
+            ]);
 
             passthru.tlDeps = ps: [
               ps.beamer
@@ -77,7 +79,9 @@
               install -Dm644 build/${name}.sty \
                 "$tex/tex/latex/${name}/${name}.sty"
 
-              cp -r src/assets "$tex/tex/latex/${name}/"
+              find src/assets -type f | while read -r file; do
+                install -Dm644 "$file" "$tex/tex/latex/${name}/''${file#src/}"
+              done
 
               install -Dm644 src/${name}.dtx \
                 "$texsource/source/latex/${name}/${name}.dtx"
