@@ -23,6 +23,10 @@
           tex = pkgs.texliveBasic.withPackages (ps: with ps; [
             beamer
             hypdoc
+            fancyvrb
+            mdframed
+            needspace
+            zref
             ltxfileinfo
           ]);
 
@@ -40,6 +44,7 @@
               tex
               pkgs.gnumake
               pkgs.bash
+              pkgs.zip
             ];
 
             passthru.tlDeps = ps: [
@@ -71,6 +76,8 @@
 
               install -Dm644 build/${name}.sty \
                 "$tex/tex/latex/${name}/${name}.sty"
+
+              cp -r src/assets "$tex/tex/latex/${name}/"
 
               install -Dm644 src/${name}.dtx \
                 "$texsource/source/latex/${name}/${name}.dtx"
