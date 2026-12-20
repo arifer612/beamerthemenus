@@ -6,3 +6,97 @@ The main file of the repository is the =dtx= file, which will then be used to bu
 the corresponding =sty= and all other auxiliary files necessary for the theme to
 work, as well as the corresponding =pdf= documentation and README.
 
+** Installation
+
+To install the file, you can do either of the following:
+
+*** Via Nix Flake
+
+Add the following flake input:
+#+begin_src nix
+inputs.beamerthemenus.url = "github:arifer612/beamerthemenus";
+#+end_src
+
+Installing the theme is as easy as adding the following to your TeX
+configuration:
+#+begin_src nix
+pkgs.texliveBasic.withPackages (ps: [
+  ... # Other TeX packages
+  inputs.beamerthemenus.packages.${system}.default
+])
+#+end_src
+
+*** Download the compiled files
+
+Download the latest zipped release, unzip it, and move the =.sty= file into the
+root directory of the Beamer project.
+
+*** Compile and install the theme
+
+Clone the repo:
+#+begin_src sh
+git clone --depth 1 https://github.com/arifer612/beamerthemenus.git
+cd beamerthemenus
+#+end_src
+
+Install the files to your local =TEXMFHOME= directory:
+#+begin_src sh
+make inst
+#+end_src
+
+Or, install the files to your global =TEXMF= directory:
+#+begin_src sh
+make install
+#+end_src
+
+If you are unsure what any of these directories are, I suggest the download
+approach.
+
+** Development
+
+*** Local Development
+
+For users interested in developing the colour theme locally, the minimum system
+required is one with:
+- =bash=
+- =find=
+- =make=
+- =latexmk=
+- =zip=
+- =beamer.sty=
+- =hypdoc.sty=
+- =mdframed.sty=
+- =zref.sty=
+
+From the project's root directory, to compile the theme and documentation, run:
+#+begin_src sh
+make all
+#+end_src
+
+*** Using Nix
+
+For Nix developers, the default dev environment is furnished with the necessary
+dependencies. From the project's root directory, enter the dev environment via:
+#+begin_src sh
+nix develop
+#+end_src
+Here, you can develop using the same tools as in the "Local Development"
+subheader above.
+
+Or, to verify the build results, from the project's root directory, run:
+#+begin_src sh
+nix build -L --no-update-lock-file '.#default^*'
+#+end_src
+This creates four symlinks: =result=, =result-tex=, =result-texdoc=, and
+=result-texsource=, where the very first will be an empty link whilst the
+remaining three ought to be populated with the compiled files.
+
+To verify that the theme integrates with TeX Live, from the project's root
+directory, run:
+#+begin_src sh
+nix build -L --no-update-lock-file .#texlive --out-link result-texlive
+result-texlive/bin/kpsewhich beamerthemenus.sty
+#+end_src
+The output of the last command should be the path of the =.sty= file which has
+been successfully integrated into a test TeX Live distribution. Otherwise,
+something wrong has happened.

@@ -321,3 +321,6 @@ TSWLatexianTemp*
 *.loc
 *.hd
 *.ins
+
+# Ignore everything in the build directory
+build/*
