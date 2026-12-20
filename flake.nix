@@ -24,10 +24,11 @@
             beamer
             hypdoc
             fancyvrb
+            latexmk
+            ltxfileinfo
             mdframed
             needspace
             zref
-            ltxfileinfo
           ]);
 
           theme = pkgs.stdenvNoCC.mkDerivation {
