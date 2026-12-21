@@ -5,12 +5,12 @@
 %</internal>
 %<*readme>
 |
--------------------:| ----------------------------------------------------------
-beamerthemenus:| NUS theme for Beamer
-             Author:| Arif Er
-             E-mail:| er.arif@nus.edu.sg
-            License:| Released under the LaTeX Project Public License v1.3c or later
-                See:| http://www.latex-project.org/lppl.txt
+--------------:| ----------------------------------------------------------
+beamerthemeNUS:| NUS theme for Beamer
+        Author:| Arif Er
+        E-mail:| er.arif@nus.edu.sg
+       License:| Released under the LaTeX Project Public License v1.3c or later
+           See:| http://www.latex-project.org/lppl.txt
 
 Short description:
 A Beamer theme with the NUS colour theme and logos.
@@ -27,12 +27,12 @@ A Beamer theme with the NUS colour theme and logos.
 \keepsilent
 \askforoverwritefalse
 \preamble
--------------------:| ----------------------------------------------------------
-beamerthemenus:| NUS theme for Beamer
-             Author:| Arif Er
-             E-mail:| er.arif@nus.edu.sg
-            License:| Released under the LaTeX Project Public License v1.3c or later
-                See:| http://www.latex-project.org/lppl.txt
+--------------:| ----------------------------------------------------------
+beamerthemeNUS:| NUS theme for Beamer
+        Author:| Arif Er
+        E-mail:| er.arif@nus.edu.sg
+       License:| Released under the LaTeX Project Public License v1.3c or later
+           See:| http://www.latex-project.org/lppl.txt
 
 \endpreamble
 \postamble
@@ -53,26 +53,26 @@ http://www.latex-project.org/lppl.txt
 This work is "maintained" (as per LPPL maintenance status) by
 Arif Er.
 
-This work consists of the file beamercolorthemenus.dtx and a Makefile.
-Running "make" generates the derived files README, beamerthemenus.pdf and beamerthemenus.sty.
+This work consists of the file beamerthemeNUS.dtx and a Makefile.
+Running "make" generates the derived files README, beamerthemeNUS.pdf and beamerthemeNUS.sty.
 Running "make inst" installs the files in the user's TeX tree.
 Running "make install" installs the files in the local TeX tree.
 
 \endpostamble
 
-\usedir{tex/latex/beamerthemenus}
+\usedir{tex/latex/beamerthemeNUS}
 \generate{
   \file{\jobname.sty}{\from{\jobname.dtx}{package}}
 }
 %</install>
 %<install>\endbatchfile
 %<*internal>
-\usedir{source/latex/beamerthemenus}
+\usedir{source/latex/beamerthemeNUS}
 \generate{
   \file{\jobname.ins}{\from{\jobname.dtx}{install}}
 }
 \nopreamble\nopostamble
-\usedir{doc/latex/beamerthemenus}
+\usedir{doc/latex/beamerthemeNUS}
 \generate{
   \file{README.txt}{\from{\jobname.dtx}{readme}}
 }
@@ -89,9 +89,9 @@ Running "make install" installs the files in the local TeX tree.
 \ProvidesFile{\jobname.dtx}
 %</driver>
 %<package>\NeedsTeXFormat{LaTeX2e}[2021/11/02]
-%<package>\ProvidesPackage{beamerthemenus}
+%<package>\ProvidesPackage{beamerthemeNUS}
 %<*package>
-    [2026/12/20 v1.0.0 beamerthemenus: First version release]
+    [2026/12/21 v2.0.0 beamerthemeNUS: An NUS Theme for Beamer]
 %</package>
 %
 %<*driver>
@@ -113,7 +113,7 @@ Running "make install" installs the files in the local TeX tree.
 % \GetFileInfo{\jobname.dtx}
 % \DoNotIndex{\newcommand,\newenvironment}
 %
-%\title{\textsf{beamerthemenus} --- An NUS Theme for Beamer\thanks{This file describes version \fileversion, last revised \filedate.}
+%\title{\textsf{beamerthemeNUS} --- An NUS Theme for Beamer\thanks{This file describes version \fileversion, last revised \filedate.}
 %}
 %\author{Arif Er\thanks{E-mail: er.arif@nus.edu.sg}}
 %\date{Released \filedate}
@@ -121,6 +121,12 @@ Running "make install" installs the files in the local TeX tree.
 %\maketitle
 %
 % \changes{v1.0.0}{2026/12/20}{First version release}
+% \changes{v2.0.0}{2026/12/21}{Change package name to beamerthemeNUS}
+%
+% \begin{abstract}
+% A NUS theme for Beamer, with the NUS colour reference and logos.
+% \end{abstract}
+%
 %
 % \begin{abstract}
 % A NUS theme for Beamer, with the NUS colour reference and logos.
@@ -128,7 +134,7 @@ Running "make install" installs the files in the local TeX tree.
 %
 % \section{Introduction}
 %
-% A Beamer theme with the NUS color theme (via the \href{https://github.com/arifer612/beamercolorthemenus}{beamercolorthemenus color theme}) and NUS logos.
+% A Beamer theme with the NUS color theme (via the \href{https://github.com/arifer612/beamercolorthemeNUS}{beamercolorthemeNUS color theme}) and NUS logos.
 % This theme is based on the \href{https://tug.ctan.org/macros/latex/contrib/beamer/base/themes/theme/beamerthemeMadrid.sty}{Madrid theme} authored by Manuel Carro, which is made available in the Beamer package by Till Tantau, Joseph Wright, and Vedran Miletic, and released under the \href{http://www.latex-project.org/lppl.txt}{LPPL v1.3c}.
 %
 % \section{Usage}
@@ -141,7 +147,7 @@ Running "make install" installs the files in the local TeX tree.
 %   innerbottommargin=0pt
 % ]
 % \begin{verbatim}
-% \usetheme{nus}
+% \usetheme{NUS}
 % \end{verbatim}
 % \end{mdframed}
 %
@@ -155,7 +161,7 @@ Running "make install" installs the files in the local TeX tree.
 % \begin{verbatim}
 % \usepackage[backend=biber]{biblatex}
 % \usepackage[colorlinks]{hyperref}
-% \usetheme{nus}
+% \usetheme{NUS}
 % \end{verbatim}
 % \end{mdframed}
 %
@@ -428,7 +434,7 @@ Running "make install" installs the files in the local TeX tree.
       \includegraphics[width=2cm]{assets/logos/#1-vertical.jpg}%
     }%
   }{%
-    \PackageWarning{beamerthemenus}{%
+    \PackageWarning{beamerthemeNUS}{%
       Invalid logo color '#1'. Expected 'black', 'blue', or 'color'%
     }%
     \titlegraphic{\fbox{?}}%
@@ -465,11 +471,11 @@ Running "make install" installs the files in the local TeX tree.
 % \fi
 % \subsection{Base Theme}
 %
-% The base is the \href{https://tug.ctan.org/macros/latex/contrib/beamer/base/themes/theme/beamerthemeMadrid.sty}{Madrid theme}; the default font theme is the professional theme; and the default color theme is the \href{https://github.com/arifer612/beamercolorthemenus}{beamercolorthemenus color theme}.
+% The base is the \href{https://tug.ctan.org/macros/latex/contrib/beamer/base/themes/theme/beamerthemeMadrid.sty}{Madrid theme}; the default font theme is the professional theme; and the default color theme is the \href{https://github.com/arifer612/beamercolorthemeNUS}{beamercolorthemeNUS color theme}.
 %    \begin{macrocode}
 \usetheme{Madrid}
 \usefonttheme{professionalfonts}
-\usecolortheme{nus}
+\usecolortheme{NUS}
 %    \end{macrocode}
 %
 % \subsection{Beamer Settings}

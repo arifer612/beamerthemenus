@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 env:
-  PKG_NAME: beamerthemenus
+  PKG_NAME: beamerthemeNUS
 
 jobs:
   build:
