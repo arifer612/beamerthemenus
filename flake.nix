@@ -15,7 +15,7 @@
         nixpkgs.lib.genAttrs systems
           (system: f nixpkgs.legacyPackages.${system});
 
-      name = "beamerthemeNUS";
+      name = "beamerthemenus";
     in
     {
       packages = forAllSystems (pkgs:
@@ -33,7 +33,7 @@
 
           theme = pkgs.stdenvNoCC.mkDerivation {
             pname = name;
-            version = "2.0.0";
+            version = "1.0.0";
 
             doCheck = true;
 
