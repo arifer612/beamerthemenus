@@ -1,4 +1,4 @@
-#+title: beamerthemeNUS --- An NUS theme for Beamaer
+#+title: beamerthemenus --- An NUS theme for Beamaer
 
 This repository contains the NUS Beamer theme.
 
@@ -14,7 +14,7 @@ To install the file, you can do either of the following:
 
 Add the following flake input:
 #+begin_src nix
-inputs.beamerthemeNUS.url = "github:arifer612/beamerthemeNUS";
+inputs.beamerthemenus.url = "github:arifer612/beamerthemenus";
 #+end_src
 
 Installing the theme is as easy as adding the following to your TeX
@@ -22,7 +22,7 @@ configuration:
 #+begin_src nix
 pkgs.texliveBasic.withPackages (ps: [
   ... # Other TeX packages
-  inputs.beamerthemeNUS.packages.${system}.default
+  inputs.beamerthemenus.packages.${system}.default
 ])
 #+end_src
 
@@ -35,8 +35,8 @@ root directory of the Beamer project.
 
 Clone the repo:
 #+begin_src sh
-git clone --depth 1 https://github.com/arifer612/beamerthemeNUS.git
-cd beamerthemeNUS
+git clone --depth 1 https://github.com/arifer612/beamerthemenus.git
+cd beamerthemenus
 #+end_src
 
 Install the files to your local =TEXMFHOME= directory:
@@ -95,7 +95,7 @@ To verify that the theme integrates with TeX Live, from the project's root
 directory, run:
 #+begin_src sh
 nix build -L --no-update-lock-file .#texlive --out-link result-texlive
-result-texlive/bin/kpsewhich beamerthemeNUS.sty
+result-texlive/bin/kpsewhich beamerthemenus.sty
 #+end_src
 The output of the last command should be the path of the =.sty= file which has
 been successfully integrated into a test TeX Live distribution. Otherwise,
